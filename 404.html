@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akarworks Uygulama Merkezi — Yönlendiriliyor</title>
+  <script>
+    (function () {
+      var slugs = ["zikirce", "kasif", "hasibu", "cuhela", "kilerce", "tahrir", "cuedeck", "zamera"];
+      var path = (window.location.pathname || '').toLowerCase();
+      var base = '/akarworks/';
+      for (var i = 0; i < slugs.length; i++) {
+        if (path.indexOf('/' + slugs[i]) !== -1) {
+          window.location.replace(base + slugs[i] + '/' + window.location.search);
+          return;
+        }
+      }
+      window.location.replace(base + window.location.search);
+    })();
+  </script>
+</head>
+<body style="background:#07150f;color:#f7f1e5;font-family:sans-serif;text-align:center;padding-top:15%;margin:0;">
+  <p>Akarworks Uygulama Merkezi'ne yönlendiriliyorsunuz... <a href="https://mehmetfethioglu.github.io/akarworks/" style="color:#d4af37;">Ana Sayfaya Git</a></p>
+</body>
+</html>

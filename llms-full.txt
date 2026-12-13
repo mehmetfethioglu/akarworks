@@ -1,0 +1,52 @@
+# Akarworks (Akar Bilişim Teknolojileri) — Complete App Directory
+
+Developer Account: AkarWorks / Akar Bilişim Teknolojileri (akarbilisimteknolojileri@gmail.com)
+Hub URL: https://mehmetfethioglu.github.io/akarworks/
+
+## Zikirce: Zikir, Namaz, Kur'an (https://mehmetfethioglu.github.io/akarworks/zikirce/)
+- Status: Google Play: Yayında (Üretim) | App Store: Yayında (v2.6.0)
+- Android Package: `com.akarworks.zikirce` — https://play.google.com/store/apps/details?id=com.akarworks.zikirce
+- Apple App ID: `6816684666` — https://apps.apple.com/tr/app/zikirce/id6816684666
+- Summary: İbadet ortasında reklam çıkmayan akıllı zikirmatik, Diyanet namaz vakitleri, Üç Aylar & Ramazan imsakiyesi, 3B kıble, Zikirce TV mukabele ve 40 eserlik Külliyat.
+
+## Kaşif: Okuma Yazma Öğren (https://mehmetfethioglu.github.io/akarworks/kasif/)
+- Status: Google Play: Yayında (Üretim) | App Store: Yayında (v1.4.2)
+- Android Package: `com.akarbilisimteknolojileri.kasif` — https://play.google.com/store/apps/details?id=com.akarbilisimteknolojileri.kasif
+- Apple App ID: `6817041997` — https://apps.apple.com/tr/app/id6817041997
+- Summary: Çocuklar için Türkçe ses, harf, hece ve kelime etkinlikleri, macera bölümleri, yardımcı karakterler, haftalık ligler ve veli gelişim raporları.
+
+## Hasibu: PDKS, Vardiya ve İK (https://mehmetfethioglu.github.io/akarworks/hasibu/)
+- Status: Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaHasibu (Yakında)
+- Android Package: `com.akarworks.hasibu`
+- Apple App ID: `6837657191`
+- Summary: Çok şubeli personel devam takip (PDKS), QR/GPS & yüz terminali yoklama, vardiya, izin ve SQLCipher AES-256 şifreli dijital İK özlük yönetimi.
+
+## Cühela (https://mehmetfethioglu.github.io/akarworks/cuhela/)
+- Status: Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaCuhela (Yakında)
+- Android Package: `com.akarworks.cuhela`
+- Apple App ID: `6840713877`
+- Summary: Türkçe ve Osmanlıca kelimelerin anlamlarını keşfedebileceğiniz eğitici kelime ve lügat oyunu.
+
+## Kilerce: Barkod, Dolap & Tarif (https://mehmetfethioglu.github.io/akarworks/kilerce/)
+- Status: Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaKilerce (Yakında)
+- Android Package: `com.akarworks.organicscore`
+- Apple App ID: `6838241065`
+- Summary: Barkod & fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi.
+
+## Tahrir: Akıllı PDF & E-Kitap (https://mehmetfethioglu.github.io/akarworks/tahrir/)
+- Status: Google Play: Kapalı Test (Yakında) | App Store: TestFlight Beta (Yakında)
+- Android Package: `com.akarworks.tahrir`
+- Apple App ID: `6838746102`
+- Summary: %100 çevrimdışı akıllı okuyucu: çift sütun PDF reflow, 300 DPI OCR + 34.795 köklü Zemberek düzeltme, Lügat, Kıraat ve Obsidian Haşiye.
+
+## CueDeck: Evrensel TV Kumanda (https://mehmetfethioglu.github.io/akarworks/cuedeck/)
+- Status: Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaCuedeck (Yakında)
+- Android Package: `com.akarworks.cuedeck`
+- Apple App ID: `6828038357`
+- Summary: IR gerektirmeyen Wake-on-LAN TV açma ile Samsung, LG, Android TV, Philips, Hisense, Roku, Sony ve Arçelik/Vestel evrensel TV kumandası.
+
+## Zamera: Pro Kamera, RAW, Renk (https://mehmetfethioglu.github.io/akarworks/zamera/)
+- Status: Google Play: Dahili Test (Yakında) | App Store: TestFlight AlfaZamera (Yakında)
+- Android Package: `com.akarworks.zamera`
+- Apple App ID: `6831500147`
+- Summary: 24-yama ColorChecker + Rust çekirdeğiyle ΔE00 <= 1.0 TrueColor Sanat Modu, 14-bit RAW DSLR, 10-bit sinema video ve PNG sticker.
