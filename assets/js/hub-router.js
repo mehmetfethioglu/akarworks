@@ -1,8 +1,12 @@
 (function () {
   var apps = window.AKARWORKS_APPS || [];
+  var liveApps = [];
   var appMap = {};
   for (var i = 0; i < apps.length; i++) {
     appMap[apps[i].slug] = apps[i];
+    if (apps[i].overallStatus === 'live') {
+      liveApps.push(apps[i]);
+    }
   }
 
   function computeSiteRoot() {
@@ -23,7 +27,10 @@
 
   var siteRoot = computeSiteRoot();
   var activeFilter = 'all';
+  var liveSlideIdx = 0;
   var activeSlug = resolveInitialSlug();
+  var touchStartX = null;
+  var touchStartY = null;
 
   function detectOS() {
     var ua = navigator.userAgent || navigator.vendor || window.opera || '';
@@ -93,10 +100,9 @@
     var desc = app
       ? app.shortDesc
       : 'Akar Bilişim Teknolojileri (Akarworks) Google Play ve App Store uygulamaları: Zikirce, Kaşif, Hasibu, Cühela, Kilerce, Tahrir, CueDeck ve Zamera.';
-    var accent = app ? app.accent : '#10b981';
 
     document.title = title;
-    document.documentElement.style.setProperty('--accent', accent);
+    document.documentElement.style.setProperty('--accent', '#236b56');
     var descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', desc);
     var canonEl = document.querySelector('link[rel="canonical"]');
@@ -111,7 +117,7 @@
 
     tabEl.innerHTML = window.AkarworksRenderer.renderTabs(activeSlug, siteRoot);
     if (activeSlug === 'home') {
-      mainEl.innerHTML = window.AkarworksRenderer.renderHome(siteRoot, activeFilter);
+      mainEl.innerHTML = window.AkarworksRenderer.renderHome(siteRoot, activeFilter, liveSlideIdx, detectOS());
     } else {
       mainEl.innerHTML = window.AkarworksRenderer.renderAppDetail(appMap[activeSlug], siteRoot, detectOS());
     }
@@ -121,6 +127,12 @@
     if (activeTabBtn && typeof activeTabBtn.scrollIntoView === 'function') {
       activeTabBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     }
+  }
+
+  function stepLiveSlide(delta) {
+    if (!liveApps.length) return;
+    liveSlideIdx = (liveSlideIdx + delta + liveApps.length) % liveApps.length;
+    render('home');
   }
 
   function navigateTo(slug, pushHistory) {
@@ -161,6 +173,23 @@
   }
 
   document.addEventListener('click', function (ev) {
+    var liveIdxBtn = ev.target.closest('[data-live-idx]');
+    if (liveIdxBtn) {
+      var parsed = parseInt(liveIdxBtn.getAttribute('data-live-idx'), 10);
+      if (!isNaN(parsed) && parsed >= 0 && parsed < liveApps.length) {
+        liveSlideIdx = parsed;
+        render('home');
+      }
+      return;
+    }
+
+    var liveStepBtn = ev.target.closest('[data-live-step]');
+    if (liveStepBtn) {
+      var step = parseInt(liveStepBtn.getAttribute('data-live-step'), 10) || 0;
+      stepLiveSlide(step);
+      return;
+    }
+
     var navBtn = ev.target.closest('[data-nav]');
     if (navBtn) {
       ev.preventDefault();
@@ -186,6 +215,34 @@
       copyOrShare(copyBtn.getAttribute('data-copy-url'), 'Mağaza Bağlantısı', false);
     }
   });
+
+  document.addEventListener('keydown', function (ev) {
+    if (activeSlug !== 'home' || !ev.target.closest('.live-showcase')) return;
+    if (ev.key === 'ArrowLeft') {
+      ev.preventDefault();
+      stepLiveSlide(-1);
+    } else if (ev.key === 'ArrowRight') {
+      ev.preventDefault();
+      stepLiveSlide(1);
+    }
+  });
+
+  document.addEventListener('touchstart', function (ev) {
+    if (activeSlug !== 'home' || !ev.target.closest('.live-showcase') || !ev.touches.length) return;
+    touchStartX = ev.touches[0].clientX;
+    touchStartY = ev.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (ev) {
+    if (touchStartX === null || !ev.changedTouches.length) return;
+    var dx = ev.changedTouches[0].clientX - touchStartX;
+    var dy = ev.changedTouches[0].clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+      stepLiveSlide(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
 
   window.addEventListener('popstate', function (ev) {
     var slug = (ev.state && ev.state.slug) || resolveSlugFromUrl() || 'home';

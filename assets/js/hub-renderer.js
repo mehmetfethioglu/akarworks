@@ -49,12 +49,63 @@ window.AkarworksRenderer = (function () {
     return html;
   }
 
-  function renderHome(siteRoot, activeFilter) {
+  function renderLiveShowcase(liveApps, activeIdx, siteRoot, osInfo) {
+    if (!liveApps.length) return '';
+    var idx = Math.max(0, Math.min(activeIdx || 0, liveApps.length - 1));
+    var app = liveApps[idx];
+    var andCls = !osInfo.isIOS ? 'btn btn-primary btn-sm is-highlighted' : 'btn btn-secondary btn-sm';
+    var iosCls = osInfo.isIOS ? 'btn btn-primary btn-sm is-highlighted' : 'btn btn-secondary btn-sm';
+    var tabUrl = appShareUrl(siteRoot, app.slug);
+
+    var iconsHtml = '<div class="live-icons-row" role="tablist" aria-label="Yayındaki Uygulamalar">';
+    for (var i = 0; i < liveApps.length; i++) {
+      var la = liveApps[i];
+      var isSel = i === idx;
+      iconsHtml += '<button type="button" class="live-icon-btn' + (isSel ? ' is-active' : '') + '" role="tab" aria-selected="' + isSel + '" data-live-idx="' + i + '">' +
+        '<span class="live-icon-thumb"><img src="' + esc(siteRoot + 'assets/icons/' + la.icon) + '" alt="' + esc(la.shortName) + '"><span class="status-dot is-live"></span></span>' +
+        '<span>' + esc(la.shortName) + '</span>' +
+        '</button>';
+    }
+    iconsHtml += '</div>';
+
+    var badgesHtml = '';
+    for (var b = 0; b < app.badges.length; b++) {
+      badgesHtml += '<span class="pill">' + esc(app.badges[b]) + '</span>';
+    }
+
+    var dotsHtml = '<div class="showcase-dots"><span>' + (idx + 1) + ' / ' + liveApps.length + '</span>';
+    for (var d = 0; d < liveApps.length; d++) {
+      dotsHtml += '<button type="button" class="dot-btn' + (d === idx ? ' is-active' : '') + '" data-live-idx="' + d + '" aria-label="' + esc(liveApps[d].shortName) + '"></button>';
+    }
+    dotsHtml += '</div>';
+
+    return '<section class="live-showcase" tabindex="0" aria-label="Yayındaki Uygulamalar Vitrini">' +
+      '<div class="showcase-kicker"><span class="pill pill-live">Yayındaki Uygulama ve Oyunlarımız</span><span>Sağa / Sola Geçiş Yapın</span></div>' +
+      iconsHtml +
+      '<div class="showcase-stage">' +
+      '<button type="button" class="carousel-arrow" data-live-step="-1" aria-label="Önceki yayındaki uygulama">‹</button>' +
+      '<article class="showcase-panel">' +
+      '<div class="showcase-meta"><span class="pill pill-live">Google Play &amp; App Store</span><span class="pill">' + esc(app.category) + '</span></div>' +
+      '<h1>' + esc(app.name) + '</h1>' +
+      '<p class="showcase-sub">' + esc(app.subtitle) + '</p>' +
+      '<p class="showcase-desc">' + esc(app.shortDesc) + '</p>' +
+      '<div class="badges">' + badgesHtml + '</div>' +
+      '<div class="cta-row">' +
+      '<a class="' + andCls + '" href="' + esc(app.stores.android.url) + '" target="_blank" rel="noopener">Google Play</a>' +
+      '<a class="' + iosCls + '" href="' + esc(app.stores.ios.url) + '" target="_blank" rel="noopener">App Store</a>' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-nav="' + esc(app.slug) + '">Detayları Gör</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-share-url="' + esc(tabUrl) + '" data-share-title="' + esc(app.name) + '">Paylaş</button>' +
+      '</div></article>' +
+      '<button type="button" class="carousel-arrow" data-live-step="1" aria-label="Sonraki yayındaki uygulama">›</button>' +
+      '</div>' + dotsHtml + '</section>';
+  }
+
+  function renderHome(siteRoot, activeFilter, liveIdx, osInfo) {
     var apps = window.AKARWORKS_APPS || [];
-    var liveCount = 0;
+    var liveApps = [];
     var soonCount = 0;
     for (var i = 0; i < apps.length; i++) {
-      if (apps[i].overallStatus === 'live') liveCount++;
+      if (apps[i].overallStatus === 'live') liveApps.push(apps[i]);
       else soonCount++;
     }
     var filtered = apps.filter(function (a) {
@@ -64,21 +115,17 @@ window.AkarworksRenderer = (function () {
     });
 
     var hubShareUrl = appShareUrl(siteRoot, 'home');
-    var html = '<section class="hero">' +
-      '<img class="hero-logo" src="' + esc(siteRoot + 'icon.png') + '" alt="Akarworks">' +
-      '<h1>Akar Bilişim Teknolojileri • Tüm Uygulamalarımız</h1>' +
-      '<p class="lead">Google Play ve App Store Connect üzerindeki tüm uygulamalarımız tek merkezde. Üstteki sekmelerden veya aşağıdaki kartlardan istediğiniz uygulamanın sekmesine geçip paylaşım ve mağaza yönlendirme linkini kullanabilirsiniz.</p>' +
-      '<div class="badges">' +
-      '<span class="pill">Toplam ' + apps.length + ' Uygulama</span>' +
-      '<span class="pill pill-live">' + liveCount + ' Mağazalarda Yayında</span>' +
-      '<span class="pill pill-soon">' + soonCount + ' Test Aşamasında (Yakında)</span>' +
-      '</div>' +
-      renderShareBar('Ortak Hub Bağlantısı', hubShareUrl, null) +
-      '</section>';
+    var html = renderLiveShowcase(liveApps, liveIdx, siteRoot, osInfo || { isIOS: false });
+
+    html += '<div class="hub-strip">' +
+      '<div class="hub-strip-info"><strong>Akar Bilişim Teknolojileri • Tüm Uygulamalar</strong>' +
+      '<span>Toplam ' + apps.length + ' uygulama (' + liveApps.length + ' yayında, ' + soonCount + ' test aşamasında / yakında)</span></div>' +
+      '<div class="share-actions"><button type="button" class="btn btn-secondary btn-sm" data-share-url="' + esc(hubShareUrl) + '" data-share-title="Akarworks Uygulamaları">Hub Linkini Paylaş</button></div>' +
+      '</div>';
 
     html += '<div class="filter-row" role="group" aria-label="Durum filtresi">' +
       '<button type="button" class="chip' + (activeFilter === 'all' ? ' is-active' : '') + '" data-filter="all">Tümü (' + apps.length + ')</button>' +
-      '<button type="button" class="chip' + (activeFilter === 'live' ? ' is-active' : '') + '" data-filter="live">Yayında (' + liveCount + ')</button>' +
+      '<button type="button" class="chip' + (activeFilter === 'live' ? ' is-active' : '') + '" data-filter="live">Yayında (' + liveApps.length + ')</button>' +
       '<button type="button" class="chip' + (activeFilter === 'soon' ? ' is-active' : '') + '" data-filter="soon">Test / Yakında (' + soonCount + ')</button>' +
       '</div>';
 
@@ -86,27 +133,22 @@ window.AkarworksRenderer = (function () {
     for (var j = 0; j < filtered.length; j++) {
       var app = filtered[j];
       var isLive = app.overallStatus === 'live';
-      var pillClass = isLive ? 'pill-live' : 'pill-soon';
       var andLive = app.stores.android.status === 'live';
       var iosLive = app.stores.ios.status === 'live';
       var tabUrl = appShareUrl(siteRoot, app.slug);
 
-      html += '<article class="app-card" style="--card-accent:' + esc(app.accent) + '">' +
-        '<div>' +
-        '<div class="app-card-head">' +
+      html += '<article class="app-card">' +
+        '<div><div class="app-card-head">' +
         '<img class="app-card-icon" src="' + esc(siteRoot + 'assets/icons/' + app.icon) + '" alt="' + esc(app.name) + '">' +
         '<div class="app-card-meta">' +
         '<div class="app-card-title-row"><h2 class="app-card-title">' + esc(app.name) + '</h2>' +
-        '<span class="pill ' + pillClass + '">' + esc(app.overallLabel) + '</span></div>' +
+        '<span class="pill ' + (isLive ? 'pill-live' : 'pill-soon') + '">' + esc(app.overallLabel) + '</span></div>' +
         '<div class="app-card-cat">' + esc(app.category) + '</div>' +
-        '</div></div>' +
-        '<p class="app-card-desc" style="margin-top:12px;">' + esc(app.shortDesc) + '</p>' +
-        '</div>' +
+        '</div></div><p class="app-card-desc" style="margin-top:12px;">' + esc(app.shortDesc) + '</p></div>' +
         '<div class="store-strip">' +
         '<div class="store-row"><span class="store-name">Google Play</span><span class="store-badge ' + (andLive ? 'is-live' : 'is-soon') + '">' + esc(app.stores.android.label) + '</span></div>' +
         '<div class="store-row"><span class="store-name">App Store / iOS</span><span class="store-badge ' + (iosLive ? 'is-live' : 'is-soon') + '">' + esc(app.stores.ios.label) + '</span></div>' +
-        '</div>' +
-        '<div class="card-actions">' +
+        '</div><div class="card-actions">' +
         '<button type="button" class="btn btn-primary btn-sm" data-nav="' + esc(app.slug) + '">Sekmeyi Aç &amp; Detaylar</button>' +
         '<button type="button" class="btn btn-secondary btn-sm" data-share-url="' + esc(tabUrl) + '" data-share-title="' + esc(app.name) + '">Paylaş</button>' +
         '</div></article>';
@@ -124,22 +166,14 @@ window.AkarworksRenderer = (function () {
     var smartUrl = (andLive || iosLive) ? (tabUrl + '?go=store') : null;
     var isLive = app.overallStatus === 'live';
 
-    var ctaHtml = '';
-    if (andLive) {
-      var andCls = !osInfo.isIOS ? 'btn btn-primary is-highlighted' : 'btn btn-secondary';
-      ctaHtml += '<a class="' + andCls + '" href="' + esc(andStore.url) + '" target="_blank" rel="noopener">Google Play\'den İndir (Android)</a>';
-    } else {
-      ctaHtml += '<span class="btn btn-soon">Google Play: ' + esc(andStore.label) + '</span>';
-    }
-    if (iosLive) {
-      var iosCls = osInfo.isIOS ? 'btn btn-primary is-highlighted' : 'btn btn-secondary';
-      ctaHtml += '<a class="' + iosCls + '" href="' + esc(iosStore.url) + '" target="_blank" rel="noopener">App Store\'dan İndir (iOS)</a>';
-    } else {
-      ctaHtml += '<span class="btn btn-soon">App Store: ' + esc(iosStore.label) + '</span>';
-    }
+    var ctaHtml = andLive
+      ? '<a class="' + (!osInfo.isIOS ? 'btn btn-primary is-highlighted' : 'btn btn-secondary') + '" href="' + esc(andStore.url) + '" target="_blank" rel="noopener">Google Play\'den İndir (Android)</a>'
+      : '<span class="btn btn-soon">Google Play: ' + esc(andStore.label) + '</span>';
+    ctaHtml += iosLive
+      ? '<a class="' + (osInfo.isIOS ? 'btn btn-primary is-highlighted' : 'btn btn-secondary') + '" href="' + esc(iosStore.url) + '" target="_blank" rel="noopener">App Store\'dan İndir (iOS)</a>'
+      : '<span class="btn btn-soon">App Store: ' + esc(iosStore.label) + '</span>';
     if (!andLive || !iosLive) {
-      var subject = encodeURIComponent(app.name + ' Test Katılım Talebi');
-      ctaHtml += '<a class="btn btn-secondary" href="mailto:' + esc(window.AKARWORKS_SITE.email) + '?subject=' + subject + '">Test Kullanıcısı Başvurusu</a>';
+      ctaHtml += '<a class="btn btn-secondary" href="mailto:' + esc(window.AKARWORKS_SITE.email) + '?subject=' + encodeURIComponent(app.name + ' Test Katılım Talebi') + '">Test Kullanıcısı Başvurusu</a>';
     }
 
     var badgesHtml = '<span class="pill ' + (isLive ? 'pill-live' : 'pill-soon') + '">' + esc(app.overallLabel) + '</span>';
@@ -149,20 +183,14 @@ window.AkarworksRenderer = (function () {
 
     var html = '<section class="hero">' +
       '<img class="hero-logo" src="' + esc(siteRoot + 'assets/icons/' + app.icon) + '" alt="' + esc(app.name) + '">' +
-      '<h1>' + esc(app.name) + '</h1>' +
-      '<p class="lead">' + esc(app.subtitle) + '</p>' +
-      '<div class="badges">' + badgesHtml + '</div>' +
-      '<div class="cta-row">' + ctaHtml + '</div>' +
-      renderShareBar(app.shortName + ' Paylaşım & Yönlendirme Linki', tabUrl, smartUrl) +
-      '</section>';
+      '<h1>' + esc(app.name) + '</h1><p class="lead">' + esc(app.subtitle) + '</p>' +
+      '<div class="badges">' + badgesHtml + '</div><div class="cta-row">' + ctaHtml + '</div>' +
+      renderShareBar(app.shortName + ' Paylaşım & Yönlendirme Linki', tabUrl, smartUrl) + '</section>';
 
-    html += '<section class="section"><h2>Uygulama Hakkında</h2>' +
-      '<div class="summary-box"><p>' + esc(app.about) + '</p></div></section>';
-
+    html += '<section class="section"><h2>Uygulama Hakkında</h2><div class="summary-box"><p>' + esc(app.about) + '</p></div></section>';
     html += '<section class="section"><h2>Öne Çıkan Özellikler</h2><div class="grid">';
     for (var f = 0; f < app.features.length; f++) {
-      var feat = app.features[f];
-      html += '<article class="card"><h3>' + esc(feat.title) + '</h3><p>' + esc(feat.desc) + '</p></article>';
+      html += '<article class="card"><h3>' + esc(app.features[f].title) + '</h3><p>' + esc(app.features[f].desc) + '</p></article>';
     }
     html += '</div></section>';
 
@@ -176,8 +204,7 @@ window.AkarworksRenderer = (function () {
       html += '<section class="section"><h2>2026–2027 Üç Aylar ve Kandil Takvimi (Diyanet Uyumlu)</h2><div class="table-wrap"><table>' +
         '<thead><tr><th>Mübarek Gün / Dönem</th><th>Hicri Tarih</th><th>Miladi Tarih</th></tr></thead><tbody>';
       for (var c = 0; c < app.calendar.length; c++) {
-        var row = app.calendar[c];
-        html += '<tr><td>' + esc(row.event) + '</td><td>' + esc(row.hijri) + '</td><td>' + esc(row.gregorian) + '</td></tr>';
+        html += '<tr><td>' + esc(app.calendar[c].event) + '</td><td>' + esc(app.calendar[c].hijri) + '</td><td>' + esc(app.calendar[c].gregorian) + '</td></tr>';
       }
       html += '</tbody></table></div></section>';
     }
@@ -192,9 +219,5 @@ window.AkarworksRenderer = (function () {
     return html;
   }
 
-  return {
-    renderTabs: renderTabs,
-    renderHome: renderHome,
-    renderAppDetail: renderAppDetail
-  };
+  return { renderTabs: renderTabs, renderHome: renderHome, renderAppDetail: renderAppDetail };
 })();
