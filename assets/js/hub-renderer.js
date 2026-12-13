@@ -80,7 +80,6 @@ window.AkarworksRenderer = (function () {
     dotsHtml += '</div>';
 
     return '<section class="live-showcase" tabindex="0" aria-label="Yayındaki Uygulamalar Vitrini">' +
-      '<div class="showcase-kicker"><span class="pill pill-live">Yayındaki Uygulama ve Oyunlarımız</span><span>Sağa / Sola Geçiş Yapın</span></div>' +
       iconsHtml +
       '<div class="showcase-stage">' +
       '<button type="button" class="carousel-arrow" data-live-step="-1" aria-label="Önceki yayındaki uygulama">‹</button>' +

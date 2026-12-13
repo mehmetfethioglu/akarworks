@@ -179,7 +179,7 @@ def build_shell_html(*, initial_slug, title, desc, canonical, og_image, json_ld_
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="{e(prefix)}" data-nav="home">
-        <img src="{e(prefix)}icon.png" alt="Akarworks Logo">
+        <img src="{e(prefix)}assets/icons/akarworks-mark.png" alt="Akarworks Logo">
         <span>Akarworks<span class="brand-sub">Akar Bilişim Teknolojileri</span></span>
       </a>
       <span class="pill">8 Uygulama • 2 Yayında • 6 Testte</span>
