@@ -305,5 +305,55 @@ window.AKARWORKS_APPS = [
       { title: '10-bit Sinema Video Modu', desc: 'Geniş dinamik aralıkta yüksek bit derinlikli video kaydı, zebra uyarısı ve profesyonel pozlama yardımcıları.' },
       { title: 'Yerleşik PNG Sticker Araçları', desc: 'Çekimlerinizden cihaz içinde hızlı arka plan ayrıştırma ve şeffaf PNG çıkartma üretimi.' }
     ]
+  },
+  {
+    slug: 'sendio',
+    shortName: 'Sendio',
+    name: 'Sendio: Çoklu Sosyal Yayın',
+    subtitle: 'Instagram, Facebook, YouTube, TikTok, LinkedIn & X Tek Merkezde Planlama',
+    category: 'Üretkenlik • Sosyal Medya',
+    icon: 'sendio.png',
+    accent: '#0f766e',
+    overallStatus: 'soon',
+    overallLabel: 'iOS Yayına Hazır',
+    shortDesc: 'Google Drive standart paketleri, OAuth 2.0 + PKCE şifreli kasa, platform optimizasyonlu otomatik zamanlama ve 1 aylık reklamlı ücretsiz deneme.',
+    about: 'Sendio, içerik üreticileri ve işletmeler için tek merkezden çoklu platform paylaşım ve zamanlama stüdyosudur. Instagram Reels, Facebook, YouTube Shorts, TikTok, LinkedIn ve X hesaplarını şifre saklamadan OAuth 2.0 + PKCE ile bağlar; Google Drive Sendio klasöründen aldığı içerikleri her platformun dinamiğine göre uyarlayarak zamanlar. 30 günlük tam ekran reklam destekli ücretsiz deneme veya reklamsız Pro/Studio abonelik seçenekleri sunar.',
+    badges: ['30 Gün Reklamlı Deneme', 'OAuth 2.0 + PKCE', 'Google Drive Paket Standardı'],
+    stores: {
+      android: {
+        status: 'closed_test',
+        label: 'Hazır • Kapalı Test',
+        packageId: 'com.akarworks.sendio',
+        updatedAt: '16 Ara 2026'
+      },
+      ios: {
+        status: 'ready',
+        label: 'App Store Yayına Hazır (v1.0.0)',
+        packageId: 'com.akarworks.sendio',
+        updatedAt: '16 Ara 2026'
+      }
+    },
+    features: [
+      { title: '6 Platformda Tek Tıkla Yayın & Zamanlama', desc: 'Instagram Reels, Facebook, YouTube Shorts, TikTok, LinkedIn ve X için platform bazlı başlık, açıklama ve etiket uyarlaması.' },
+      { title: 'Google Drive Sendio Standart Paketi', desc: 'Drive/Sendio alt klasörlerindeki final_video.mp4, cover.jpg ve post.json dosyalarını otomatik tanıyıp yayın akışına aktarır.' },
+      { title: 'Sıfır Şifre & AES-256-GCM Token Kasası', desc: 'Sosyal medya şifreleriniz asla istenmez; OAuth 2.0 belirteçleri sunucuda AES-256-GCM ile şifrelenir.' },
+      { title: '1 Aylık Reklamlı Deneme & Pro/Studio Paketleri', desc: 'Her paylaşımda 1 tam ekran geçiş reklamı içeren 30 günlük ücretsiz deneme veya 7 gün ücretsiz başlangıçlı reklamsız Pro/Studio abonelikleri.' }
+    ],
+    legal: {
+      privacyUrl: 'privacy.html',
+      termsUrl: 'terms.html',
+      dataDeletionUrl: 'https://sendio-api.kilerce.workers.dev/legal/data-deletion',
+      summary: [
+        'Sıfır Şifre İlkesi: Hiçbir sosyal ağ şifresi toplanmaz; tüm bağlantılar resmi OAuth 2.0 + PKCE ile kurulur.',
+        'Google API Limited Use: Google Drive ve YouTube verileri yalnızca kullanıcının zamanladığı paylaşımlar için kullanılır; geçici R2 medya bağlantıları yayın sonrası silinir.',
+        'Reklam & ATT Şeffaflığı: 30 günlük ücretsiz deneme katmanında iOS/Android üzerinde AdMob tam ekran geçiş reklamları yalnızca iOS ATT izni çerçevesinde gösterilir.',
+        'Veri Silme Hakkı: Uygulama içinden Hesaplar → Bağlantıyı Kes seçeneğiyle veya Veri Silme sayfası üzerinden tüm belirteçler anında silinebilir.'
+      ]
+    },
+    faq: [
+      { q: 'Sendio sosyal medya şifrelerimi saklıyor mu?', a: 'Hayır. Tüm hesap bağlantıları Google, Meta ve TikTok resmi OAuth 2.0 ekranları üzerinden yapılır ve yalnızca şifreli erişim belirteçleri tutulur.' },
+      { q: '1 aylık ücretsiz deneme nasıl çalışır?', a: 'İlk kullanımda 30 gün boyunca Free katmanında her paylaşım öncesinde 1 tam ekran reklam gösterilir. Pro veya Studio planına geçerek tüm reklamları kaldırabilirsiniz.' },
+      { q: 'Verilerimi ve bağlı hesaplarımı nasıl silebilirim?', a: 'Uygulamadaki Hesaplar sekmesinden hesap bağlantısını kesebilir veya sendio-api.kilerce.workers.dev/legal/data-deletion adresini kullanabilirsiniz.' }
+    ]
   }
 ];

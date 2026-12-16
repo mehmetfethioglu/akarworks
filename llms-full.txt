@@ -50,3 +50,9 @@ Hub URL: https://mehmetfethioglu.github.io/akarworks/
 - Android Package: `com.akarworks.zamera`
 - Apple App ID: `6831500147`
 - Summary: 24-yama ColorChecker + Rust çekirdeğiyle ΔE00 <= 1.0 TrueColor Sanat Modu, 14-bit RAW DSLR, 10-bit sinema video ve PNG sticker.
+
+## Sendio: Çoklu Sosyal Yayın (https://mehmetfethioglu.github.io/akarworks/sendio/)
+- Status: App Store: Yayına Hazır (v1.0.0) | Google Play: Kapalı Test
+- Android Package: `com.akarworks.sendio`
+- Apple App ID: ``
+- Summary: Google Drive standart paketleri, OAuth 2.0 + PKCE şifreli kasa, platform bazlı otomatik zamanlama ve 1 aylık reklamlı ücretsiz deneme.

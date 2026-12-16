@@ -134,6 +134,21 @@ APPS = [
         "ios_id": "6831500147",
         "status_summary": "Google Play: Dahili Test (Yakında) | App Store: TestFlight AlfaZamera (Yakında)",
     },
+    {
+        "slug": "sendio",
+        "name": "Sendio: Çoklu Sosyal Yayın",
+        "title": "Sendio: Çoklu Sosyal Yayın — Instagram, YouTube, TikTok & Facebook",
+        "desc": "Google Drive standart paketleri, OAuth 2.0 + PKCE şifreli kasa, platform bazlı otomatik zamanlama ve 1 aylık reklamlı ücretsiz deneme.",
+        "category": "ProductivityApplication",
+        "os": "iOS, Android, Windows",
+        "version": "1.0.0",
+        "icon": "assets/icons/sendio.png",
+        "android_live": False,
+        "ios_live": False,
+        "android_pkg": "com.akarworks.sendio",
+        "ios_id": "",
+        "status_summary": "App Store: Yayına Hazır (v1.0.0) | Google Play: Kapalı Test",
+    },
 ]
 
 
@@ -182,7 +197,7 @@ def build_shell_html(*, initial_slug, title, desc, canonical, og_image, json_ld_
         <img src="{e(prefix)}assets/icons/akarworks-mark.png" alt="Akarworks Logo">
         <span>Akarworks<span class="brand-sub">Akar Bilişim Teknolojileri</span></span>
       </a>
-      <span class="pill">8 Uygulama • 2 Yayında • 6 Testte</span>
+      <span class="pill">{len(APPS)} Uygulama • 2 Yayında • {len(APPS) - 2} Test / Hazır</span>
     </header>
 
     <nav class="tabbar-wrap" aria-label="Uygulama Sekmeleri">
@@ -355,11 +370,94 @@ def write_404():
         f.write(content)
 
 
+def write_sendio_legal_pages():
+    out_dir = os.path.join(ROOT_DIR, "sendio")
+    os.makedirs(out_dir, exist_ok=True)
+    common_head = """<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <style>
+    .legal-wrap { max-width: 860px; margin: 32px auto; padding: 0 20px 48px; }
+    .legal-card { background: #ffffff; border: 1px solid #d5e2dd; border-radius: 16px; padding: 24px; margin-top: 16px; }
+    .legal-card h2 { margin-top: 20px; color: #0f766e; font-size: 1.15rem; }
+    .legal-nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 20px; }
+  </style>
+"""
+    privacy_html = common_head + f"""  <title>Sendio Gizlilik Politikası — KVKK &amp; GDPR | Akarworks</title>
+  <link rel="canonical" href="{SITE_URL}sendio/privacy.html">
+</head>
+<body>
+  <main class="legal-wrap">
+    <div class="legal-nav">
+      <a class="btn btn-secondary btn-sm" href="./">← Sendio Sekmesine Dön</a>
+      <a class="btn btn-secondary btn-sm" href="terms.html">Kullanım Koşulları</a>
+      <a class="btn btn-secondary btn-sm" href="https://sendio-api.kilerce.workers.dev/legal/data-deletion" target="_blank" rel="noopener">Veri Silme Talebi</a>
+    </div>
+    <article class="legal-card">
+      <h1>Sendio Gizlilik Politikası (KVKK &amp; GDPR)</h1>
+      <p><strong>Son Güncelleme:</strong> 16 Aralık 2026 • <strong>Geliştirici:</strong> Akar Bilişim Teknolojileri (Akarworks) • <strong>İletişim:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      <h2>1. Sıfır Şifre İlkesi &amp; OAuth 2.0 + PKCE</h2>
+      <p>Sendio (<code>com.akarworks.sendio</code>), kullanıcıların Instagram, Facebook, YouTube, TikTok, Google Drive, LinkedIn veya X şifrelerini asla istemez ve saklamaz. Tüm bağlantılar resmi platformların OAuth 2.0 + PKCE yetkilendirme akışlarıyla gerçekleştirilir.</p>
+      <h2>2. Şifreli Erişim Anahtarları ve Medya İşleme</h2>
+      <p>OAuth erişim ve yenileme anahtarları sunucuda AES-256-GCM algoritmasıyla şifrelenerek saklanır ve yalnızca kullanıcının açıkça başlattığı veya zamanladığı gönderileri hedef platformlara iletmek amacıyla kullanılır. Medya dosyaları kullanıcının kendi Google Drive <code>Sendio/</code> klasöründe kalır; zamanlanmış yayın anında imzalı geçici Cloudflare R2 nesnesine aktarılıp yayın sonrasında silinir.</p>
+      <h2>3. Google API Services User Data Policy (Limited Use)</h2>
+      <p>Sendio'nun Google Drive ve YouTube API'lerinden aldığı verilerin kullanımı ve başka bir uygulamaya aktarımı, Sınırlı Kullanım (Limited Use) gereksinimleri dahilinde Google API Hizmetleri Kullanıcı Veri Politikası'na tam uyum içinde yürütülür.</p>
+      <h2>4. Reklamlar (AdMob) ve iOS ATT İzni</h2>
+      <p>30 günlük ücretsiz reklamlı deneme katmanında mobil uygulamalarda her paylaşım öncesi 1 tam ekran geçiş reklamı gösterilebilir. iOS üzerinde Apple App Tracking Transparency (ATT) izni verilmediği sürece kişiselleştirilmiş reklam tanımlayıcısı (IDFA) kullanılmaz.</p>
+      <h2>5. Veri Silme ve KVKK Madde 11 Hakları</h2>
+      <p>Hesabınıza bağlı tüm OAuth anahtarlarını ve verileri uygulama içinden <strong>Hesaplar → Bağlantıyı Kes</strong> adımıyla veya <a href="https://sendio-api.kilerce.workers.dev/legal/data-deletion">Veri Silme</a> sayfasından anında silebilir, <a href="mailto:{EMAIL}">{EMAIL}</a> adresinden her zaman bilgi talep edebilirsiniz.</p>
+      <hr/>
+      <h2>Privacy Policy (English Summary)</h2>
+      <p>Sendio uses official OAuth 2.0 + PKCE flows and never collects social account passwords. Tokens are encrypted with AES-256-GCM. Use and transfer of information received from Google APIs adhere to the Google API Services User Data Policy, including the Limited Use requirements. Free-tier ad-supported publishing respects iOS ATT consent. Users can revoke access and delete stored tokens anytime in-app or via the Data Deletion endpoint.</p>
+    </article>
+  </main>
+</body>
+</html>
+"""
+    terms_html = common_head + f"""  <title>Sendio Kullanım Koşulları &amp; Abonelik | Akarworks</title>
+  <link rel="canonical" href="{SITE_URL}sendio/terms.html">
+</head>
+<body>
+  <main class="legal-wrap">
+    <div class="legal-nav">
+      <a class="btn btn-secondary btn-sm" href="./">← Sendio Sekmesine Dön</a>
+      <a class="btn btn-secondary btn-sm" href="privacy.html">Gizlilik Politikası</a>
+    </div>
+    <article class="legal-card">
+      <h1>Sendio Kullanım Koşulları ve Abonelik Şartları</h1>
+      <p><strong>Son Güncelleme:</strong> 16 Aralık 2026 • <strong>Geliştirici:</strong> Akar Bilişim Teknolojileri (Akarworks)</p>
+      <h2>1. Hizmet Kapsamı ve Platform Kuralları</h2>
+      <p>Sendio (<code>com.akarworks.sendio</code>), yetkili sosyal medya hesaplarınıza içerik planlama ve yayınlama aracı sunar. Kullanıcılar paylaştıkları video, görsel ve metinlerin telif haklarından ve ilgili sosyal ağ kurallarından (TikTok Müzik Kullanım Onayı dahil) sorumludur.</p>
+      <h2>2. 1 Aylık Reklamlı Deneme ve Abonelik Paketleri</h2>
+      <ul>
+        <li><strong>Free (30 Günlük Reklamlı Deneme):</strong> 3 bağlı hesap ve aylık 30 planlı gönderi içerir; her paylaşım öncesi 1 tam ekran geçiş reklamı gösterilir.</li>
+        <li><strong>Sendio Pro:</strong> Aylık veya 7 gün ücretsiz denemeli Yıllık abonelik ile 15 hesap, sınırsız gönderi, AI uyarlama ve reklamsız deneyim sunar.</li>
+        <li><strong>Sendio Studio:</strong> Aylık veya 7 gün ücretsiz denemeli Yıllık abonelik ile 50 hesap, ekip onay akışı ve reklamsız deneyim sunar.</li>
+      </ul>
+      <h2>3. Otomatik Yenileme ve İptal (Apple App Store &amp; Google Play)</h2>
+      <p>Abonelik ödemesi satın alma onayında App Store / Google Play hesabınıza yansıtılır. Mevcut dönem bitiminden en az 24 saat önce iptal edilmediği sürece abonelik otomatik olarak yenilenir. Aboneliklerinizi cihazınızın mağaza hesap ayarlarından istediğiniz zaman yönetebilir ve iptal edebilirsiniz.</p>
+    </article>
+  </main>
+</body>
+</html>
+"""
+    with open(os.path.join(out_dir, "privacy.html"), "w", encoding="utf-8") as f:
+        f.write(privacy_html)
+    with open(os.path.join(out_dir, "terms.html"), "w", encoding="utf-8") as f:
+        f.write(terms_html)
+
+
 def write_sitemap():
     urls = [f"  <url>\n    <loc>{SITE_URL}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>"]
     for app in APPS:
         prio = "0.95" if app["android_live"] else "0.8"
         urls.append(f"  <url>\n    <loc>{SITE_URL}{app['slug']}/</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>{prio}</priority>\n  </url>")
+    for legal_path in ("sendio/privacy.html", "sendio/terms.html"):
+        urls.append(f"  <url>\n    <loc>{SITE_URL}{legal_path}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>")
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
     with open(os.path.join(ROOT_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(xml)
@@ -412,6 +510,7 @@ def write_llms():
 if __name__ == "__main__":
     write_root_index()
     write_app_pages()
+    write_sendio_legal_pages()
     write_404()
     write_sitemap()
     write_llms()

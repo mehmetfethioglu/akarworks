@@ -208,6 +208,20 @@ window.AkarworksRenderer = (function () {
       html += '</tbody></table></div></section>';
     }
 
+    if (app.legal) {
+      var legalUrlBase = siteRoot + app.slug + '/';
+      html += '<section class="section" id="gizlilik"><h2>Gizlilik Politikası &amp; Yasal Bilgilendirme</h2><div class="summary-box"><ul>';
+      var sum = app.legal.summary || [];
+      for (var l = 0; l < sum.length; l++) {
+        html += '<li>' + esc(sum[l]) + '</li>';
+      }
+      html += '</ul><div class="cta-row" style="margin-top:12px;">' +
+        '<a class="btn btn-primary btn-sm" href="' + esc(legalUrlBase + app.legal.privacyUrl) + '">Tam Gizlilik Politikası (KVKK / GDPR)</a>' +
+        '<a class="btn btn-secondary btn-sm" href="' + esc(legalUrlBase + app.legal.termsUrl) + '">Kullanım Koşulları &amp; Abonelik</a>' +
+        (app.legal.dataDeletionUrl ? '<a class="btn btn-secondary btn-sm" href="' + esc(app.legal.dataDeletionUrl) + '" target="_blank" rel="noopener">Veri Silme Talebi</a>' : '') +
+        '</div></div></section>';
+    }
+
     if (app.faq && app.faq.length) {
       html += '<section class="section"><h2>Sık Sorulan Sorular</h2>';
       for (var q = 0; q < app.faq.length; q++) {
