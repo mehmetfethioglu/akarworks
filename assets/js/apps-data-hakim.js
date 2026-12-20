@@ -8,117 +8,59 @@
     slug: 'hakim',
     shortName: 'HÂKİM',
     name: 'HÂKİM: Okul Yönetim Sistemi',
-    subtitle: 'İlkokul ve Kurumlar İçin İş Takibi, Personel, Ders Programı, Devam Defteri ve Kurs Yönetimi',
-    category: 'Eğitim • Okul Yönetimi (Windows)',
+    subtitle: 'İdare, öğretmenler ve rehberlik servisi için macOS & Windows masaüstü okul yönetim programı',
+    category: 'Eğitim • Masaüstü Okul Yönetimi (macOS & Windows)',
     icon: 'hakim.png',
     brandLogo: 'assets/images/hakim/logo-yatay.png',
     accent: '#1d4ed8',
     overallStatus: 'desktop',
-    overallLabel: 'Windows Masaüstü',
-    shortDesc: 'Okul yönetiminin günlük akışını tek ekranda toplayan Windows masaüstü sistemi: İşlem Merkezi, personel özlük, haftalık ders programı, aylık devam defteri (PDF) ve destek eğitim/İYEP kurs takibi.',
-    about: 'HÂKİM (v0.4.15 R2), okul idarecilerinin günlük iş takibi, personel yönetimi, haftalık ders programı, aylık devam defteri ve destek eğitim/İYEP görevlendirmelerini tek merkezden yönetmesi için Akarworks tarafından geliştirilen Windows masaüstü Okul Yönetim Sistemidir. Ana sayfa panelinde faturalar, izinli ve raporlu personel, RAM randevuları, kadro dağılımı (Kadrolu, Sözleşmeli, Ücretli, PİKTES), kurs sayıları ve nöbet görünümünü anlık olarak sunar. Okul içi yerel sunucu-istemci yapısıyla çalışır, onaylı PDF çıktı üretir ve şifreli okul yedeği ile kurumsal veri güvenliğini korur.',
-    badges: ['Windows x64 Masaüstü', 'v0.4.15 R2', 'Yerel Ağ & PDF Çıktı'],
+    overallLabel: 'macOS & Windows',
+    shortDesc: 'İdare, öğretmen ve rehberlik servisinin günlük işlerini tek masaüstü programında toplar: personel, ders programı, nöbet, devam, puantaj, rehberlik/BEP, okul öncesi ve Pardus/Windows akıllı tahta kilidi.',
+    about: 'HÂKİM, okul idaresinin, öğretmenlerin ve rehberlik servisinin günlük işlerini tek bir masaüstü programında toplayan, macOS ve Windows destekli kurumsal Okul Yönetim Sistemidir. Bir öğretmenin ders programını nöbet, devam veya puantaj için yeniden yazmak yerine aynı ortak kayıtları kullanır; müdür, müdür yardımcısı, öğretmen ve rehberlik hesaplarına görev ve yetkisine uygun ekranlar sunar. Okul içi yerel ağda çalışır, şifreli yedekleme sağlar ve Pardus (ETAP) ile Windows akıllı tahtalarda çalışan kilit sistemi desteği sunar.',
+    badges: ['Masaüstü Programı', 'macOS & Windows', 'Pardus & Windows Akıllı Tahta Kilidi', 'v0.4.15 R2'],
     cta: {
-      statusText: 'Windows x64 • v0.4.15 R2',
+      statusText: 'macOS & Windows Masaüstü • v0.4.15 R2',
       primaryLabel: 'Kurulum & Demo Talebi',
       primaryHref: 'mailto:' + email + '?subject=' + encodeURIComponent('HÂKİM Okul Yönetim Sistemi — Kurulum ve Demo Talebi')
     },
     platforms: [
-      {
-        name: 'Windows Masaüstü (x64)',
-        status: 'desktop',
-        label: 'v0.4.15 R2 • Kurumsal',
-        packageId: 'HÂKİM Sunucu & İstemci (Windows x64)',
-        updatedAt: '20 Ara 2026'
-      },
-      {
-        name: 'Kurulum & Yedekleme',
-        status: 'desktop',
-        label: 'Okul İçi Yerel Ağ',
-        packageId: 'Şifreli Otomatik Yedek & PDF',
-        updatedAt: 'Okullara Özel Kurulum'
-      }
+      { name: 'Masaüstü Uygulama', status: 'desktop', label: 'macOS & Windows (v0.4.15 R2)', packageId: 'macOS & Windows Masaüstü Programı', updatedAt: 'Okul İçi Yerel Ağ' },
+      { name: 'Akıllı Tahta Kilit Sistemi', status: 'soon', label: 'Pilot • Pardus & Windows', packageId: 'Pardus (ETAP) & Windows Akıllı Tahtalar', updatedAt: 'Kilit Ekranı, EBA Karekod & Zil' },
+      { name: 'Güvenlik & Dağıtım', status: 'desktop', label: 'Kurumsal Kurulum', packageId: 'Rol Bazlı Yetki, Şifreli Yedek & PDF', updatedAt: '20 Ara 2026' }
     ],
     features: [
-      {
-        title: 'Okul Ana Sayfası & Anlık Panel',
-        desc: 'Faturalar, izinli/raporlu personel, RAM randevuları, Kadro Dağılımı (Kadrolu, Sözleşmeli, Ücretli, PİKTES), Kurs Sayıları (Destek Eğitim, İYEP, Belletmenlik), bugünkü nöbetçiler, derste uygun öğretmenler ve Dahili Telefon tek ekranda.'
-      },
-      {
-        title: 'İşlem Merkezi & Görev Takibi',
-        desc: 'Bekleyen okul işlerini, ek ders çizelgesi kontrollerini, nöbet çakışmalarını ve mutemet bildirimlerini Yaklaşan, Tümü, Atananlar ve Arşiv görünümleri ile adım adım ayrıntı kartlarından yönetin.'
-      },
-      {
-        title: 'Personel Yönetimi & Özlük',
-        desc: 'Aktif/arşiv filtreleme ve hızlı arama (Ctrl+K) ile personel listesi, sınıf/şube ve sabahçı-öğlenci devre takibi, izin/rapor ekleme, kurs, nöbet, ders programı ve maskeli T.C. kimlik görünümü.'
-      },
-      {
-        title: 'Haftalık Ders Programı & Kotası',
-        desc: 'Şube ve öğretmen görünümünde renkli haftalık ders çizelgesi ve otomatik haftalık ders kotası kontrolü (Türkçe, Matematik, Hayat Bilgisi, Serbest Etkinlikler, Beden Eğitimi, Görsel Sanatlar, Müzik).'
-      },
-      {
-        title: 'Aylık Devam Defteri & PDF Onayı',
-        desc: 'Tüm personelin aylık devam çizelgesini (G, ders saati, R rapor, MZ mazeret) otomatik hesaplayın; toplu düzenleme, kontrol uyarıları, tam ay görünümü ve defter onayı sonrası imzaya hazır PDF dışa aktarım alın.'
-      },
-      {
-        title: 'Destek Eğitim & İYEP Görevlendirme',
-        desc: 'Destek Eğitim Kursu, İYEP ve Belletmenlik görevlendirme kayıtlarını tarih aralıklarıyla takip edin, hızlıca yeni kayıt ekleyin ve puantaj akışıyla uyumlu yönetin.'
-      }
+      { title: 'Personel, Ders Programı & Puantaj', desc: 'Personel kayıtları, PDF’den aktarımlı haftalık ders programı, çakışma kontrollü nöbet planı, onaylı PDF devam defteri, izin/rapor, Destek Eğitim/İYEP/belletmenlik, ek ders puantajı ve sürekli görev yolluğu aynı kayıtlardan yönetilir.' },
+      { title: 'Kurum İşlemleri, Evraklar & Dahili Telefon', desc: 'Bina, kat, şube ve nöbet yeri tanımları; tek tıklamayla öğretmen ve idare evrakları (zümre, veli toplantısı, kurul tutanakları, risk/tahliye planları); faturalar, Okul Aile Birliği, İşlem Merkezi ve okul ağı içi sesli Dahili Telefon.' },
+      { title: 'Rehberlik Servisi, BEP & RAM Takibi', desc: 'Yetki kontrollü öğrenci dosyaları ve görüşme notları, e-Okul PDF’den özel eğitim listesi aktarımı, BEP planlama ve izleme, otomatik sınıf/okul risk haritaları, onay akışlı RAM takibi ve RİBA anket sonuç çizelgeleri.' },
+      { title: 'Evrak, Etkinlik Havuzu & Okul Arşivi', desc: 'Sınıf ve derse göre aranabilir Etkinlik Havuzu ile PDF çıktı; Excel’den aktarılan eski okul arşivi kayıtlarında hızlı arama, EBYS’ye kopyalanabilir belge metni ve öğrenciye özgü BEP belgelerine tek yerden erişim.' },
+      { title: 'Okul Öncesi Kayıt & Sınıf Dağıtımı', desc: 'Tekil veya Excel’den toplu öğrenci kaydı, şube/öğretmen/devre bazlı taslak sınıf dağıtımı, kayıt belgeleri ile sözleşmeler ve e-Okul girişinde kullanılmak üzere kesinleştirilmiş Excel yerleştirme listesi.' },
+      { title: 'Pardus & Windows Akıllı Tahta Kilidi (Pilot)', desc: 'Pardus ETAP ve Windows akıllı tahtaları şube ve çift devre yapısına göre yönetir; kilit ekranı, EBA karekoduyla öğretmen oturumuna dönüş, ders/zil bilgisi ve okul duyurularını tek merkezde birleştirir.' },
+      { title: 'Yetki, Şifreli Yedekleme & Güncelleme', desc: 'Müdür, müdür yardımcısı, öğretmen ve rehberlik için görev bazlı erişim; ilk kurulum ve yıl geçişi rehberi; zil, bildirim ve açık/koyu tema seçenekleri; yetkili bilgisayarlarda şifreli yedekleme ve Güncelleme Merkezi.' }
     ],
     screenshots: {
       heading: 'Uygulama Ekranları (HÂKİM 0.4.15 R2)',
       note: 'Aynı Örnek İlkokul oturumunda alınmış gerçek HÂKİM uygulama ekranlarıdır. Personel ve okul kayıtları kurgusaldır.',
       items: [
-        {
-          num: '01',
-          title: 'Ana Sayfa',
-          caption: 'HÂKİM ana sayfasında okulun iş takibi, kadro dağılımı, kurs sayıları ve günlük nöbet/ders durumu.',
-          src: 'assets/images/hakim/01-ana-sayfa.png'
-        },
-        {
-          num: '02',
-          title: 'İşlem Merkezi',
-          caption: 'HÂKİM İşlem Merkezi’nde bekleyen okul işleri, hatırlatmalar ve seçili görevin ayrıntıları.',
-          src: 'assets/images/hakim/02-islem-merkezi.png'
-        },
-        {
-          num: '03',
-          title: 'Personel',
-          caption: 'HÂKİM personel ekranında 37 örnek personel listesi ve bir çalışanın görev, devre ve özlük bilgileri.',
-          src: 'assets/images/hakim/03-personel.png'
-        },
-        {
-          num: '04',
-          title: 'Ders Programı',
-          caption: 'HÂKİM ders programında 1-A şubesinin haftalık ders çizelgesi ve ders kotası özeti.',
-          src: 'assets/images/hakim/04-ders-programi.png'
-        },
-        {
-          num: '05',
-          title: 'Devam Defteri',
-          caption: 'HÂKİM devam defterinde örnek personelin otomatik hesaplanan aylık devam çizelgesi ve PDF onayı.',
-          src: 'assets/images/hakim/05-devam-defteri.png'
-        },
-        {
-          num: '06',
-          title: 'Destek Eğitim',
-          caption: 'HÂKİM destek eğitim ekranında görevlendirme kayıtları ve tarih aralığı yönetimi.',
-          src: 'assets/images/hakim/06-destek-egitim.png'
-        }
+        { num: '01', title: 'Ana Sayfa', caption: 'HÂKİM ana sayfasında okulun iş takibi, kadro dağılımı, kurs sayıları ve günlük nöbet/ders durumu.', src: 'assets/images/hakim/01-ana-sayfa.png' },
+        { num: '02', title: 'İşlem Merkezi', caption: 'HÂKİM İşlem Merkezi’nde bekleyen okul işleri, hatırlatmalar ve seçili görevin ayrıntıları.', src: 'assets/images/hakim/02-islem-merkezi.png' },
+        { num: '03', title: 'Personel', caption: 'HÂKİM personel ekranında 37 örnek personel listesi ve bir çalışanın görev, devre ve özlük bilgileri.', src: 'assets/images/hakim/03-personel.png' },
+        { num: '04', title: 'Ders Programı', caption: 'HÂKİM ders programında 1-A şubesinin haftalık ders çizelgesi ve ders kotası özeti.', src: 'assets/images/hakim/04-ders-programi.png' },
+        { num: '05', title: 'Devam Defteri', caption: 'HÂKİM devam defterinde örnek personelin otomatik hesaplanan aylık devam çizelgesi ve PDF onayı.', src: 'assets/images/hakim/05-devam-defteri.png' },
+        { num: '06', title: 'Destek Eğitim', caption: 'HÂKİM destek eğitim ekranında görevlendirme kayıtları ve tarih aralığı yönetimi.', src: 'assets/images/hakim/06-destek-egitim.png' }
       ]
     },
     faq: [
       {
-        q: 'HÂKİM hangi platformlarda çalışır?',
-        a: 'HÂKİM, Windows x64 bilgisayarlar için geliştirilmiş kurumsal bir masaüstü okul yönetim sistemidir. Okul içi yerel ağda sunucu-istemci yapısıyla çalışarak birden fazla idareci bilgisayarından güvenli erişim sağlar.'
+        q: 'HÂKİM hangi platformları destekler?',
+        a: 'HÂKİM, hem macOS hem de Windows bilgisayarlarda çalışan bir masaüstü programıdır. Akıllı tahta kilit sistemi ise Pardus (ETAP) ve Windows akıllı tahtalarda çalışacak şekilde geliştirilmektedir.'
       },
       {
         q: 'Tanıtım ekranlarındaki okul ve personel bilgileri gerçek mi?',
-        a: 'Hayır. Sayfadaki 6 ekran görüntüsü aynı Örnek İlkokul tanıtım oturumunda alınmış gerçek HÂKİM arayüzleridir; okul, personel ve görev kayıtlarının tamamı kurgusaldır.'
+        a: 'Hayır. Sayfadaki 6 ekran görüntüsü aynı Örnek İlkokul tanıtım oturumunda alınmış gerçek HÂKİM 0.4.15 R2 arayüzleridir; okul, personel ve görev kayıtlarının tamamı kurgusaldır.'
       },
       {
         q: 'Okulumuz için kurulum veya demo nasıl talep edebiliriz?',
-        a: 'Kurulum, yerel ağ planlaması ve canlı tanıtım talepleriniz için sayfadaki "Kurulum & Demo Talebi" düğmesi üzerinden veya ' + email + ' adresinden bize ulaşabilirsiniz.'
+        a: 'Kurulum, yerel ağ planlaması ve canlı tanıtım talepleriniz için "Kurulum & Demo Talebi" düğmesi üzerinden veya ' + email + ' adresinden bize ulaşabilirsiniz.'
       }
     ]
   };

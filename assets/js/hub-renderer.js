@@ -145,7 +145,7 @@ window.AkarworksRenderer = (function () {
 
     html += '<div class="hub-strip">' +
       '<div class="hub-strip-info"><strong>Akar Bilişim Teknolojileri • Tüm Uygulamalar</strong>' +
-      '<span>Toplam ' + apps.length + ' uygulama (' + liveApps.length + ' mağazada yayında, ' + desktopCount + ' Windows masaüstü, ' + soonCount + ' test / yakında)</span></div>' +
+      '<span>Toplam ' + apps.length + ' uygulama (' + liveApps.length + ' mağazada yayında, ' + desktopCount + ' masaüstü, ' + soonCount + ' test / yakında)</span></div>' +
       '<div class="share-actions"><button type="button" class="btn btn-secondary btn-sm" data-share-url="' + esc(hubShareUrl) + '" data-share-title="Akarworks Uygulamaları">Hub Linkini Paylaş</button></div>' +
       '</div>';
 
@@ -281,7 +281,7 @@ window.AkarworksRenderer = (function () {
 
     html += '<section class="section"><h2>Uygulama Hakkında</h2><div class="summary-box"><p>' + esc(app.about) + '</p></div></section>';
     html += renderScreenshots(app.screenshots, siteRoot);
-    html += '<section class="section"><h2>Öne Çıkan Özellikler</h2><div class="grid">';
+    html += '<section class="section"><h2>' + (isDesktop ? 'Öne Çıkan Modüller' : 'Öne Çıkan Özellikler') + '</h2><div class="grid">';
     for (var f = 0; f < app.features.length; f++) {
       html += '<article class="card"><h3>' + esc(app.features[f].title) + '</h3><p>' + esc(app.features[f].desc) + '</p></article>';
     }

@@ -22,9 +22,9 @@ Hub URL: https://mehmetfethioglu.github.io/akarworks/
 - Summary: Barkod & fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi.
 
 ## HÂKİM: Okul Yönetim Sistemi (https://mehmetfethioglu.github.io/akarworks/hakim/)
-- Status: Windows Masaüstü (x64): v0.4.15 R2 | Okul İçi Sunucu / İstemci
-- Platform: Windows (v0.4.15 R2)
-- Summary: Okul yönetiminin günlük akışını tek ekranda toplayan Windows masaüstü sistemi: İşlem Merkezi, personel özlük, haftalık ders programı, aylık devam defteri (PDF) ve destek eğitim/İYEP kurs takibi.
+- Status: Masaüstü Programı (macOS & Windows): v0.4.15 R2 | Akıllı Tahta Kilidi (Pardus & Windows): Pilot
+- Platform: Windows, macOS (v0.4.15 R2)
+- Summary: İdare, öğretmen ve rehberlik servisinin günlük işlerini tek masaüstü programında toplar: macOS & Windows desteği, personel, ders programı, nöbet, devam, puantaj, rehberlik/BEP, okul öncesi ve Pardus/Windows akıllı tahta kilidi.
 
 ## Hasibu: PDKS, Vardiya ve İK (https://mehmetfethioglu.github.io/akarworks/hasibu/)
 - Status: Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaHasibu (Yakında)

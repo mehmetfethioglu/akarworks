@@ -254,7 +254,7 @@ h1 { font-size: clamp(23px, 4vw, 35px); line-height: 1.22; letter-spacing: -0.4p
 .card-actions .btn:first-child { flex: 1; }
 
 /* Sections & Details */
-.section { margin-top: 30px; }
+.section { margin-top: 30px; scroll-margin-top: 84px; }
 .section h2 { font-size: 20px; margin-bottom: 12px; color: var(--accent); letter-spacing: -0.2px; }
 .summary-box {
   background: var(--card); border: 1px solid var(--border);

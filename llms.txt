@@ -7,8 +7,8 @@
 - [Kaşif: Okuma Yazma Öğren](https://mehmetfethioglu.github.io/akarworks/kasif/): Çocuklar için Türkçe ses, harf, hece ve kelime etkinlikleri, macera bölümleri, yardımcı karakterler, haftalık ligler ve veli gelişim raporları. (Google Play: https://play.google.com/store/apps/details?id=com.akarbilisimteknolojileri.kasif; App Store: https://apps.apple.com/tr/app/id6817041997 | Google Play: Yayında (Üretim) | App Store: Yayında (v1.4.2))
 - [Kilerce: Barkod, Dolap & Tarif](https://mehmetfethioglu.github.io/akarworks/kilerce/): Barkod & fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi. (Google Play: https://play.google.com/store/apps/details?id=com.akarworks.organicscore | Google Play: Yayında (v3.7.1) | App Store: TestFlight AlfaKilerce (Yakında))
 
-## Windows Desktop / Institutional
-- [HÂKİM: Okul Yönetim Sistemi](https://mehmetfethioglu.github.io/akarworks/hakim/): Okul yönetiminin günlük akışını tek ekranda toplayan Windows masaüstü sistemi: İşlem Merkezi, personel özlük, haftalık ders programı, aylık devam defteri (PDF) ve destek eğitim/İYEP kurs takibi. (Windows Masaüstü (x64): v0.4.15 R2 | Okul İçi Sunucu / İstemci)
+## Desktop / Institutional (macOS & Windows)
+- [HÂKİM: Okul Yönetim Sistemi](https://mehmetfethioglu.github.io/akarworks/hakim/): İdare, öğretmen ve rehberlik servisinin günlük işlerini tek masaüstü programında toplar: macOS & Windows desteği, personel, ders programı, nöbet, devam, puantaj, rehberlik/BEP, okul öncesi ve Pardus/Windows akıllı tahta kilidi. (Masaüstü Programı (macOS & Windows): v0.4.15 R2 | Akıllı Tahta Kilidi (Pardus & Windows): Pilot)
 
 ## In Testing / Coming Soon (Yakında)
 - [Hasibu: PDKS, Vardiya ve İK](https://mehmetfethioglu.github.io/akarworks/hasibu/): Çok şubeli personel devam takip (PDKS), QR/GPS & yüz terminali yoklama, vardiya, izin ve SQLCipher AES-256 şifreli dijital İK özlük yönetimi. (Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaHasibu (Yakında))

@@ -58,10 +58,10 @@ APPS = [
     {
         "slug": "hakim",
         "name": "HÂKİM: Okul Yönetim Sistemi",
-        "title": "HÂKİM: Okul Yönetim Sistemi — Windows Masaüstü (v0.4.15 R2)",
-        "desc": "Okul yönetiminin günlük akışını tek ekranda toplayan Windows masaüstü sistemi: İşlem Merkezi, personel özlük, haftalık ders programı, aylık devam defteri (PDF) ve destek eğitim/İYEP kurs takibi.",
+        "title": "HÂKİM: Okul Yönetim Sistemi — macOS & Windows Masaüstü (v0.4.15 R2)",
+        "desc": "İdare, öğretmen ve rehberlik servisinin günlük işlerini tek masaüstü programında toplar: macOS & Windows desteği, personel, ders programı, nöbet, devam, puantaj, rehberlik/BEP, okul öncesi ve Pardus/Windows akıllı tahta kilidi.",
         "category": "EducationalApplication",
-        "os": "Windows",
+        "os": "Windows, macOS",
         "version": "0.4.15 R2",
         "icon": "assets/icons/hakim.png",
         "og_image": "assets/images/hakim/01-ana-sayfa.png",
@@ -70,7 +70,7 @@ APPS = [
         "ios_live": False,
         "android_pkg": "",
         "ios_id": "",
-        "status_summary": "Windows Masaüstü (x64): v0.4.15 R2 | Okul İçi Sunucu / İstemci",
+        "status_summary": "Masaüstü Programı (macOS & Windows): v0.4.15 R2 | Akıllı Tahta Kilidi (Pardus & Windows): Pilot",
     },
     {
         "slug": "hasibu",

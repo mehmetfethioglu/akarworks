@@ -1,5 +1,6 @@
 """Generate static HTML entry pages, 404.html, sitemap.xml, llms.txt, and llms-full.txt."""
 
+import hashlib
 import html
 import json
 import os
@@ -8,6 +9,24 @@ from apps_catalog import APPS, EMAIL, SITE_URL, TODAY
 from legal_pages import write_sendio_legal_pages
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VERSIONED_ASSETS = (
+    "assets/css/styles.css",
+    "assets/js/apps-data.js",
+    "assets/js/apps-data-hakim.js",
+    "assets/js/hub-renderer.js",
+    "assets/js/hub-router.js",
+)
+
+
+def compute_asset_version() -> str:
+    h = hashlib.sha256()
+    for rel in VERSIONED_ASSETS:
+        with open(os.path.join(ROOT_DIR, rel), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:8]
+
+
+ASSET_VERSION = compute_asset_version()
 
 
 def is_store_live(app: dict) -> bool:
@@ -49,7 +68,7 @@ def build_shell_html(*, initial_slug, title, desc, canonical, og_image, json_ld_
 
   <link rel="icon" type="image/png" href="{e(prefix)}icon.png">
   <link rel="apple-touch-icon" href="{e(prefix)}icon.png">
-  <link rel="stylesheet" href="{e(prefix)}assets/css/styles.css">
+  <link rel="stylesheet" href="{e(prefix)}assets/css/styles.css?v={ASSET_VERSION}">
 
   <script>
     window.__INITIAL_APP__ = {json.dumps(initial_slug)};
@@ -85,10 +104,10 @@ def build_shell_html(*, initial_slug, title, desc, canonical, og_image, json_ld_
 
   <div id="hub-toast" class="toast" role="status" aria-live="polite"></div>
   <div id="hub-lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Ekran görüntüsü önizleme"></div>
-  <script src="{e(prefix)}assets/js/apps-data.js"></script>
-  <script src="{e(prefix)}assets/js/apps-data-hakim.js"></script>
-  <script src="{e(prefix)}assets/js/hub-renderer.js"></script>
-  <script src="{e(prefix)}assets/js/hub-router.js"></script>
+  <script src="{e(prefix)}assets/js/apps-data.js?v={ASSET_VERSION}"></script>
+  <script src="{e(prefix)}assets/js/apps-data-hakim.js?v={ASSET_VERSION}"></script>
+  <script src="{e(prefix)}assets/js/hub-renderer.js?v={ASSET_VERSION}"></script>
+  <script src="{e(prefix)}assets/js/hub-router.js?v={ASSET_VERSION}"></script>
 </body>
 </html>
 """
@@ -287,7 +306,7 @@ def write_llms():
                 store_parts.append(f"App Store: {app['ios_url']}")
             lines.append(f"- [{app['name']}]({SITE_URL}{app['slug']}/): {app['desc']} ({'; '.join(store_parts)} | {app['status_summary']})")
 
-    lines.extend(["", "## Windows Desktop / Institutional"])
+    lines.extend(["", "## Desktop / Institutional (macOS & Windows)"])
     for app in APPS:
         if app.get("is_desktop"):
             lines.append(f"- [{app['name']}]({SITE_URL}{app['slug']}/): {app['desc']} ({app['status_summary']})")

@@ -338,6 +338,7 @@
 
   window.addEventListener('popstate', function (ev) {
     var slug = (ev.state && ev.state.slug) || resolveSlugFromUrl() || 'home';
+    if (slug === activeSlug) return;
     render(slug);
   });
 
