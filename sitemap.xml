@@ -2,73 +2,79 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mehmetfethioglu.github.io/akarworks/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://mehmetfethioglu.github.io/akarworks/zikirce/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://mehmetfethioglu.github.io/akarworks/kasif/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://mehmetfethioglu.github.io/akarworks/kilerce/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://mehmetfethioglu.github.io/akarworks/hakim/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://mehmetfethioglu.github.io/akarworks/hasibu/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mehmetfethioglu.github.io/akarworks/cuhela/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mehmetfethioglu.github.io/akarworks/kilerce/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mehmetfethioglu.github.io/akarworks/tahrir/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mehmetfethioglu.github.io/akarworks/cuedeck/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mehmetfethioglu.github.io/akarworks/zamera/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mehmetfethioglu.github.io/akarworks/sendio/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mehmetfethioglu.github.io/akarworks/sendio/privacy.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mehmetfethioglu.github.io/akarworks/sendio/terms.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

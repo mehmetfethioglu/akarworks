@@ -97,6 +97,42 @@ window.AKARWORKS_APPS = [
     ]
   },
   {
+    slug: 'kilerce',
+    shortName: 'Kilerce',
+    name: 'Kilerce: Barkod, Dolap & Tarif',
+    subtitle: 'Mutfak Envanteri, Helal/E-Kodu Analizi & Ev Yemeği Tarifleri',
+    category: 'Yiyecek & İçecek • Sağlık',
+    icon: 'kilerce.png',
+    accent: '#22c55e',
+    overallStatus: 'live',
+    overallLabel: 'Yayında',
+    shortDesc: 'Barkod & fiş OCR ile buzdolabı/kiler/dondurucu envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 Türk ev yemeği tarifi.',
+    about: 'Kilerce, mutfak israfını önlemek ve sağlıklı alışverişi kolaylaştırmak için geliştirilen akıllı mutfak asistanıdır. Barkod tarama ve fiş OCR ile buzdolabı, kiler ve dondurucu stoklarınızı takip eder; ürünlerin Helal ve E-kodu içerik analizini yapar; elinizdeki malzemelere göre 7 bölgeden 100 geleneksel Türk ev yemeği tarifi önerir.',
+    badges: ["Google Play'de Yayında", 'Barkod & Fiş OCR', '100 Yöresel Tarif'],
+    stores: {
+      android: {
+        status: 'live',
+        label: 'Yayında (v3.7.1)',
+        packageId: 'com.akarworks.organicscore',
+        url: 'https://play.google.com/store/apps/details?id=com.akarworks.organicscore',
+        updatedAt: '13 Ara 2026'
+      },
+      ios: {
+        status: 'testflight',
+        label: 'TestFlight (AlfaKilerce v3.6.0) • Yakında',
+        packageId: 'com.akarworks.kilerce',
+        appleId: '6838241065',
+        updatedAt: 'TestFlight Hazır'
+      }
+    },
+    features: [
+      { title: 'Dolap, Kiler & Dondurucu Takibi', desc: 'Barkod okuyucu ve fiş OCR ile mutfağınızdaki ürünleri son kullanma tarihleriyle birlikte kaydedin.' },
+      { title: 'Helal & E-Kodu İçerik Analizi', desc: 'Paketli gıdalardaki katkı maddelerini, E-kodlarını ve içerik uyarılarını saniyeler içinde inceleyin.' },
+      { title: '7 Bölgeden 100 Ev Yemeği Tarifi', desc: 'Elinizdeki malzemelere göre Anadolu’nun 7 bölgesinden otantik ev yemeği tariflerini keşfedin.' },
+      { title: 'İsraf Önleyici Akıllı Hatırlatıcı', desc: 'Tüketim tarihi yaklaşan ürünleri önceden bildirerek mutfak bütçenizi korumanıza yardımcı olur.' }
+    ]
+  },
+  {
     slug: 'hasibu',
     shortName: 'Hasibu',
     name: 'Hasibu: PDKS, Vardiya ve İK',
@@ -164,41 +200,6 @@ window.AKARWORKS_APPS = [
       { title: 'Öğretici Lügat Kartları', desc: 'Her tur sonunda bilmediğiniz kelimelerin kökeni ve tam anlamıyla kalıcı öğrenme sağlayın.' },
       { title: 'Kademeli Zorluk & Seri Modu', desc: 'Başlangıçtan ileri düzeye yükselen kelime havuzu ve günlük seri hedefleriyle düzenli pratik yapın.' },
       { title: 'Sade ve Hızlı Oyun Deneyimi', desc: 'Göz yormayan arayüz ve akıcı geçişlerle her yaştan kullanıcı için odaklanmış kelime oyunu.' }
-    ]
-  },
-  {
-    slug: 'kilerce',
-    shortName: 'Kilerce',
-    name: 'Kilerce: Barkod, Dolap & Tarif',
-    subtitle: 'Mutfak Envanteri, Helal/E-Kodu Analizi & Ev Yemeği Tarifleri',
-    category: 'Yiyecek & İçecek • Sağlık',
-    icon: 'kilerce.png',
-    accent: '#22c55e',
-    overallStatus: 'soon',
-    overallLabel: 'Yakında',
-    shortDesc: 'Barkod & fiş OCR ile buzdolabı/kiler/dondurucu envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 Türk ev yemeği tarifi.',
-    about: 'Kilerce, mutfak israfını önlemek ve sağlıklı alışverişi kolaylaştırmak için geliştirilen akıllı mutfak asistanıdır. Barkod tarama ve fiş OCR ile buzdolabı, kiler ve dondurucu stoklarınızı takip eder; ürünlerin Helal ve E-kodu içerik analizini yapar; elinizdeki malzemelere göre 7 bölgeden 100 geleneksel Türk ev yemeği tarifi önerir.',
-    badges: ['Kapalı Test & TestFlight', 'Barkod & Fiş OCR', '100 Yöresel Tarif'],
-    stores: {
-      android: {
-        status: 'closed_test',
-        label: 'Kapalı Test • Yakında',
-        packageId: 'com.akarworks.organicscore',
-        updatedAt: '12 Ara 2026'
-      },
-      ios: {
-        status: 'testflight',
-        label: 'TestFlight (AlfaKilerce v3.6.0) • Yakında',
-        packageId: 'com.akarworks.kilerce',
-        appleId: '6838241065',
-        updatedAt: 'TestFlight Hazır'
-      }
-    },
-    features: [
-      { title: 'Dolap, Kiler & Dondurucu Takibi', desc: 'Barkod okuyucu ve fiş OCR ile mutfağınızdaki ürünleri son kullanma tarihleriyle birlikte kaydedin.' },
-      { title: 'Helal & E-Kodu İçerik Analizi', desc: 'Paketli gıdalardaki katkı maddelerini, E-kodlarını ve içerik uyarılarını saniyeler içinde inceleyin.' },
-      { title: '7 Bölgeden 100 Ev Yemeği Tarifi', desc: 'Elinizdeki malzemelere göre Anadolu’nun 7 bölgesinden otantik ev yemeği tariflerini keşfedin.' },
-      { title: 'İsraf Önleyici Akıllı Hatırlatıcı', desc: 'Tüketim tarihi yaklaşan ürünleri önceden bildirerek mutfak bütçenizi korumanıza yardımcı olur.' }
     ]
   },
   {

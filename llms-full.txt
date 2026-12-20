@@ -15,6 +15,17 @@ Hub URL: https://mehmetfethioglu.github.io/akarworks/
 - Apple App ID: `6817041997` — https://apps.apple.com/tr/app/id6817041997
 - Summary: Çocuklar için Türkçe ses, harf, hece ve kelime etkinlikleri, macera bölümleri, yardımcı karakterler, haftalık ligler ve veli gelişim raporları.
 
+## Kilerce: Barkod, Dolap & Tarif (https://mehmetfethioglu.github.io/akarworks/kilerce/)
+- Status: Google Play: Yayında (v3.7.1) | App Store: TestFlight AlfaKilerce (Yakında)
+- Android Package: `com.akarworks.organicscore` — https://play.google.com/store/apps/details?id=com.akarworks.organicscore
+- Apple App ID: `6838241065`
+- Summary: Barkod & fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi.
+
+## HÂKİM: Okul Yönetim Sistemi (https://mehmetfethioglu.github.io/akarworks/hakim/)
+- Status: Windows Masaüstü (x64): v0.4.15 R2 | Okul İçi Sunucu / İstemci
+- Platform: Windows (v0.4.15 R2)
+- Summary: Okul yönetiminin günlük akışını tek ekranda toplayan Windows masaüstü sistemi: İşlem Merkezi, personel özlük, haftalık ders programı, aylık devam defteri (PDF) ve destek eğitim/İYEP kurs takibi.
+
 ## Hasibu: PDKS, Vardiya ve İK (https://mehmetfethioglu.github.io/akarworks/hasibu/)
 - Status: Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaHasibu (Yakında)
 - Android Package: `com.akarworks.hasibu`
@@ -26,12 +37,6 @@ Hub URL: https://mehmetfethioglu.github.io/akarworks/
 - Android Package: `com.akarworks.cuhela`
 - Apple App ID: `6840713877`
 - Summary: Türkçe ve Osmanlıca kelimelerin anlamlarını keşfedebileceğiniz eğitici kelime ve lügat oyunu.
-
-## Kilerce: Barkod, Dolap & Tarif (https://mehmetfethioglu.github.io/akarworks/kilerce/)
-- Status: Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaKilerce (Yakında)
-- Android Package: `com.akarworks.organicscore`
-- Apple App ID: `6838241065`
-- Summary: Barkod & fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi.
 
 ## Tahrir: Akıllı PDF & E-Kitap (https://mehmetfethioglu.github.io/akarworks/tahrir/)
 - Status: Google Play: Kapalı Test (Yakında) | App Store: TestFlight Beta (Yakında)

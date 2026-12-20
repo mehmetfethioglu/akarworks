@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kilerce: Barkod, Dolap &amp; Tarif — Yakında</title>
+  <title>Kilerce: Barkod, Dolap &amp; Tarif — Google Play&#x27;de Yayında</title>
   <meta name="description" content="Barkod &amp; fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi.">
   <link rel="canonical" href="https://mehmetfethioglu.github.io/akarworks/kilerce/">
   <link rel="alternate" hreflang="tr" href="https://mehmetfethioglu.github.io/akarworks/kilerce/">
 
-  <meta property="og:title" content="Kilerce: Barkod, Dolap &amp; Tarif — Yakında">
+  <meta property="og:title" content="Kilerce: Barkod, Dolap &amp; Tarif — Google Play&#x27;de Yayında">
   <meta property="og:description" content="Barkod &amp; fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mehmetfethioglu.github.io/akarworks/kilerce/">
@@ -16,7 +16,7 @@
   <meta property="og:locale" content="tr_TR">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Kilerce: Barkod, Dolap &amp; Tarif — Yakında">
+  <meta name="twitter:title" content="Kilerce: Barkod, Dolap &amp; Tarif — Google Play&#x27;de Yayında">
   <meta name="twitter:description" content="Barkod &amp; fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi.">
   <meta name="twitter:image" content="https://mehmetfethioglu.github.io/akarworks/assets/icons/kilerce.png">
 
@@ -26,7 +26,14 @@
 
   <script>
     window.__INITIAL_APP__ = "kilerce";
-
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('go') === 'store' || params.get('redirect') === '1') {
+        var ua = navigator.userAgent || navigator.vendor || window.opera || '';
+        var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+        window.location.replace(isIOS ? "https://play.google.com/store/apps/details?id=com.akarworks.organicscore" : "https://play.google.com/store/apps/details?id=com.akarworks.organicscore");
+      }
+    })();
   </script>
 
   <script type="application/ld+json">
@@ -36,13 +43,16 @@
   "name": "Kilerce: Barkod, Dolap & Tarif",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Android, iOS",
-  "softwareVersion": "3.6.0",
+  "softwareVersion": "3.7.1",
   "url": "https://mehmetfethioglu.github.io/akarworks/kilerce/",
   "description": "Barkod & fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi.",
   "publisher": {
     "@type": "Organization",
     "name": "Akarworks"
-  }
+  },
+  "downloadUrl": [
+    "https://play.google.com/store/apps/details?id=com.akarworks.organicscore"
+  ]
 }
   </script>
 </head>
@@ -53,7 +63,7 @@
         <img src="../assets/icons/akarworks-mark.png" alt="Akarworks Logo">
         <span>Akarworks<span class="brand-sub">Akar Bilişim Teknolojileri</span></span>
       </a>
-      <span class="pill">9 Uygulama • 2 Yayında • 7 Test / Hazır</span>
+      <span class="pill">10 Uygulama • 3 Yayında • 1 Masaüstü • 6 Test</span>
     </header>
 
     <nav class="tabbar-wrap" aria-label="Uygulama Sekmeleri">
@@ -61,7 +71,7 @@
     </nav>
 
     <main id="hub-content" aria-live="polite">
-      <noscript><h1>Kilerce: Barkod, Dolap &amp; Tarif</h1><p>Barkod &amp; fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi.</p><p>Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaKilerce (Yakında)</p></noscript>
+      <noscript><h1>Kilerce: Barkod, Dolap &amp; Tarif</h1><p>Barkod &amp; fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi.</p><p>Google Play: Yayında (v3.7.1) | App Store: TestFlight AlfaKilerce (Yakında)</p></noscript>
     </main>
 
     <footer>
@@ -70,7 +80,9 @@
   </div>
 
   <div id="hub-toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="hub-lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Ekran görüntüsü önizleme"></div>
   <script src="../assets/js/apps-data.js"></script>
+  <script src="../assets/js/apps-data-hakim.js"></script>
   <script src="../assets/js/hub-renderer.js"></script>
   <script src="../assets/js/hub-router.js"></script>
 </body>

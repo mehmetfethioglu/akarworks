@@ -1,15 +1,18 @@
 # Akarworks (Akar Bilişim Teknolojileri) — App Hub
 
-> Official landing hub for all mobile applications by Akarworks / Akar Bilişim Teknolojileri (akarbilisimteknolojileri@gmail.com).
+> Official landing hub for mobile and desktop applications by Akarworks / Akar Bilişim Teknolojileri (akarbilisimteknolojileri@gmail.com).
 
-## Live on Google Play & Apple App Store
-- [Zikirce: Zikir, Namaz, Kur'an](https://mehmetfethioglu.github.io/akarworks/zikirce/): Ad-free offline Islamic worship companion (`com.akarworks.zikirce`, Apple ID `6816684666`).
-- [Kaşif: Okuma Yazma Öğren](https://mehmetfethioglu.github.io/akarworks/kasif/): Turkish literacy educational adventure game (`com.akarbilisimteknolojileri.kasif`, Apple ID `6817041997`).
+## Live on Stores (Google Play / Apple App Store)
+- [Zikirce: Zikir, Namaz, Kur'an](https://mehmetfethioglu.github.io/akarworks/zikirce/): İbadet ortasında reklam çıkmayan akıllı zikirmatik, Diyanet namaz vakitleri, Üç Aylar & Ramazan imsakiyesi, 3B kıble, Zikirce TV mukabele ve 40 eserlik Külliyat. (Google Play: https://play.google.com/store/apps/details?id=com.akarworks.zikirce; App Store: https://apps.apple.com/tr/app/zikirce/id6816684666 | Google Play: Yayında (Üretim) | App Store: Yayında (v2.6.0))
+- [Kaşif: Okuma Yazma Öğren](https://mehmetfethioglu.github.io/akarworks/kasif/): Çocuklar için Türkçe ses, harf, hece ve kelime etkinlikleri, macera bölümleri, yardımcı karakterler, haftalık ligler ve veli gelişim raporları. (Google Play: https://play.google.com/store/apps/details?id=com.akarbilisimteknolojileri.kasif; App Store: https://apps.apple.com/tr/app/id6817041997 | Google Play: Yayında (Üretim) | App Store: Yayında (v1.4.2))
+- [Kilerce: Barkod, Dolap & Tarif](https://mehmetfethioglu.github.io/akarworks/kilerce/): Barkod & fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi. (Google Play: https://play.google.com/store/apps/details?id=com.akarworks.organicscore | Google Play: Yayında (v3.7.1) | App Store: TestFlight AlfaKilerce (Yakında))
+
+## Windows Desktop / Institutional
+- [HÂKİM: Okul Yönetim Sistemi](https://mehmetfethioglu.github.io/akarworks/hakim/): Okul yönetiminin günlük akışını tek ekranda toplayan Windows masaüstü sistemi: İşlem Merkezi, personel özlük, haftalık ders programı, aylık devam defteri (PDF) ve destek eğitim/İYEP kurs takibi. (Windows Masaüstü (x64): v0.4.15 R2 | Okul İçi Sunucu / İstemci)
 
 ## In Testing / Coming Soon (Yakında)
 - [Hasibu: PDKS, Vardiya ve İK](https://mehmetfethioglu.github.io/akarworks/hasibu/): Çok şubeli personel devam takip (PDKS), QR/GPS & yüz terminali yoklama, vardiya, izin ve SQLCipher AES-256 şifreli dijital İK özlük yönetimi. (Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaHasibu (Yakında))
 - [Cühela](https://mehmetfethioglu.github.io/akarworks/cuhela/): Türkçe ve Osmanlıca kelimelerin anlamlarını keşfedebileceğiniz eğitici kelime ve lügat oyunu. (Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaCuhela (Yakında))
-- [Kilerce: Barkod, Dolap & Tarif](https://mehmetfethioglu.github.io/akarworks/kilerce/): Barkod & fiş OCR ile mutfak envanteri, Helal/E-kodu içerik analizi ve 7 bölgeden 100 geleneksel Türk ev yemeği tarifi. (Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaKilerce (Yakında))
 - [Tahrir: Akıllı PDF & E-Kitap](https://mehmetfethioglu.github.io/akarworks/tahrir/): %100 çevrimdışı akıllı okuyucu: çift sütun PDF reflow, 300 DPI OCR + 34.795 köklü Zemberek düzeltme, Lügat, Kıraat ve Obsidian Haşiye. (Google Play: Kapalı Test (Yakında) | App Store: TestFlight Beta (Yakında))
 - [CueDeck: Evrensel TV Kumanda](https://mehmetfethioglu.github.io/akarworks/cuedeck/): IR gerektirmeyen Wake-on-LAN TV açma ile Samsung, LG, Android TV, Philips, Hisense, Roku, Sony ve Arçelik/Vestel evrensel TV kumandası. (Google Play: Kapalı Test (Yakında) | App Store: TestFlight AlfaCuedeck (Yakında))
 - [Zamera: Pro Kamera, RAW, Renk](https://mehmetfethioglu.github.io/akarworks/zamera/): 24-yama ColorChecker + Rust çekirdeğiyle ΔE00 <= 1.0 TrueColor Sanat Modu, 14-bit RAW DSLR, 10-bit sinema video ve PNG sticker. (Google Play: Dahili Test (Yakında) | App Store: TestFlight AlfaZamera (Yakında))
