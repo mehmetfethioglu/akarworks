@@ -13,4 +13,4 @@
 
 ## 3. Git & Release Safety
 - Never commit `.keystore`, `.jks`, `.p12`, `.pem`, `.key`, `key.properties`, `.env`, or credential JSON files.
-- Work on feature or `remote-sync/*` branches; never merge directly into `main`/`master` or trigger store releases without explicit user approval.
+- Use `main` as the primary branch; never force-push `main` or trigger store releases without explicit user approval.
